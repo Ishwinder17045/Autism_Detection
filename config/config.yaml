@@ -1,0 +1,125 @@
+# ASD Detection Project Configuration
+
+# Project settings
+project:
+  name: "ASD_Detection_EfficientNet"
+  description: "Autism Spectrum Disorder detection using facial images and EfficientNet"
+  version: "1.0.0"
+
+# Data configuration
+data:
+  base_path: "D:/warp autism/data"
+  raw_path: "D:/warp autism/data/raw"
+  processed_path: "D:/warp autism/data/processed"
+  
+  # Image specifications
+  image_size: [224, 224]  # EfficientNet-B4 input size
+  channels: 3
+  
+  # Data split ratios
+  train_ratio: 0.7
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  
+  # Classes
+  classes: ["ASD", "TD"]  # ASD: Autism Spectrum Disorder, TD: Typically Developing
+  num_classes: 2
+
+# Model configuration
+model:
+  name: "EfficientNetB4"
+  architecture: "efficientnet-b4"
+  pretrained: true
+  
+  # Input specifications
+  input_shape: [224, 224, 3]
+  
+  # Classification head
+  dropout_rate: 0.3
+  dense_units: 512
+  activation: "relu"
+  final_activation: "softmax"
+
+# Training configuration
+training:
+  batch_size: 16  # Adjusted for 6GB GPU
+  epochs: 100
+  initial_learning_rate: 0.001
+  
+  # Optimization
+  optimizer: "adam"
+  loss_function: "categorical_crossentropy"
+  metrics: ["accuracy", "precision", "recall", "f1_score"]
+  
+  # Learning rate scheduling
+  reduce_lr_patience: 7
+  reduce_lr_factor: 0.5
+  min_learning_rate: 0.00001
+  
+  # Early stopping
+  early_stopping_patience: 15
+  early_stopping_monitor: "val_accuracy"
+  
+  # Callbacks
+  save_best_only: true
+  save_weights_only: false
+  checkpoint_monitor: "val_accuracy"
+
+# Data augmentation
+augmentation:
+  enabled: true
+  
+  # Geometric augmentations
+  rotation_range: 15
+  width_shift_range: 0.1
+  height_shift_range: 0.1
+  shear_range: 0.1
+  zoom_range: 0.1
+  horizontal_flip: true
+  
+  # Photometric augmentations
+  brightness_range: [0.8, 1.2]
+  contrast_range: [0.8, 1.2]
+  saturation_range: [0.8, 1.2]
+  hue_range: [-0.1, 0.1]
+  
+  # Noise and blur
+  gaussian_noise_var: 0.01
+  gaussian_blur_sigma: [0.1, 2.0]
+
+# Evaluation configuration
+evaluation:
+  test_time_augmentation: true
+  tta_steps: 5
+  
+  # Metrics to compute
+  compute_confusion_matrix: true
+  compute_roc_curve: true
+  compute_precision_recall_curve: true
+  compute_classification_report: true
+  
+  # Visualization
+  plot_training_history: true
+  plot_predictions: true
+  save_misclassified: true
+
+# Paths
+paths:
+  models: "D:/warp autism/models"
+  checkpoints: "D:/warp autism/models/checkpoints"
+  final_model: "D:/warp autism/models/final"
+  logs: "D:/warp autism/logs"
+  results: "D:/warp autism/results"
+
+# Hardware configuration
+hardware:
+  gpu_memory_limit: 6144  # 6GB in MB
+  mixed_precision: true   # For memory efficiency
+  
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# Random seed for reproducibility
+random_seed: 42

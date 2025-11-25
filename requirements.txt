@@ -1,0 +1,25 @@
+# Core deep learning stack (PyTorch + timm + torchvision)
+torch
+torchvision
+timm
+
+# Image processing
+Pillow
+
+# Web API (Flask app and HTML templates)
+Flask
+Werkzeug
+
+# Scientific computing and ML utilities
+numpy
+pandas
+scikit-learn
+scipy
+
+# Visualization (used in training / analysis scripts)
+matplotlib
+seaborn
+
+# Progress bars and YAML config
+tqdm
+PyYAML
